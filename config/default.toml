@@ -1,0 +1,22 @@
+[runtime]
+profile = "BALANCED"
+offline_only = true
+max_concurrent_inference = 1
+idle_unload_seconds = 180
+request_timeout_seconds = 120
+[resources]
+minimum_free_ram_mb = 4096
+minimum_free_vram_mb = 512
+maximum_ram_fraction = 0.75
+maximum_vram_fraction = 0.85
+minimum_free_disk_gb = 5
+[models]
+general = "qwen2.5vl:3b"
+document = "qwen2.5vl:3b"
+image = "qwen2.5vl:3b"
+code = "qwen2.5vl:3b"
+text = "qwen2.5vl:3b"
+ollama_url = "http://127.0.0.1:11434"
+[naming]
+style = "snake_case"
+max_stem_length = 100
