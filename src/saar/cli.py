@@ -24,7 +24,7 @@ def main():
     elif args.command == "models":
         try:
             cfg = RuntimeConfig.load()
-            print("\\n".join(sorted(OllamaClient(cfg.ollama_url).list_models())) or "No models found.")
+            print(", ".join(sorted(OllamaClient(cfg.ollama_url).list_models())) or "No models found.")
         except (OllamaError, OSError, ValueError) as exc:
             print(f"Ollama/config unavailable: {exc}")
     elif args.command == "propose":
