@@ -43,7 +43,11 @@ class SAARRuntime:
         if not response.strip(): response = self._fallback_stem(file_path, extracted_text)
         proposed = proposal_from_text(response, file_path.name)
         proposed = unique_name(file_path.parent, Path(proposed).stem, file_path.suffix)
-        digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
+        hasher = hashlib.sha256()
+        with file_path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                hasher.update(chunk)
+        digest = hasher.hexdigest()
         elapsed = (time.perf_counter()-started)*1000
         self.store.record_proposal(str(file_path), digest, proposed,
                                    model if not decision.fallback else None, elapsed)
