@@ -1,7 +1,7 @@
 import argparse
 import json
 from pathlib import Path
-from .hardware import HardwareMonitor
+from .config import RuntimeConfig\nfrom .hardware import HardwareMonitor
 from .ollama import OllamaClient, OllamaError
 from .router import ModelRouter
 from .runtime import SAARRuntime
@@ -28,7 +28,7 @@ def main():
     elif args.command == "propose":
         path = Path(args.path)
         text = path.read_text(encoding="utf-8", errors="replace") if args.text_file else ""
-        runtime = SAARRuntime(ModelRouter(MODELS, Profile(args.profile)))
+        cfg = RuntimeConfig.load()\n        cfg.data.setdefault("runtime", {})["profile"] = args.profile\n        runtime = SAARRuntime(ModelRouter(cfg.models, Profile(args.profile),\n            min_free_ram_mb=int(cfg.resources.get("minimum_free_ram_mb", 4096))),\n            ollama=OllamaClient(cfg.ollama_url, int(cfg.data.get("runtime", {}).get("request_timeout_seconds", 120))))
         print(json.dumps(runtime.propose(path, text), indent=2))
 
 if __name__ == "__main__":
